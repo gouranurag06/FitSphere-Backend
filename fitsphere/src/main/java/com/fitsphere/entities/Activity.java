@@ -3,6 +3,10 @@ package com.fitsphere.entities;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fitsphere.entities.type.ActivityType;
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import org.hibernate.annotations.Fetch;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
@@ -12,6 +16,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
 @Entity
 @Table(name = "activities")
 public class Activity {
@@ -37,7 +45,7 @@ public class Activity {
 
     private LocalDateTime updatedAt;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false , foreignKey = @ForeignKey(name = "fk_activity_user"))
     @JsonIgnore
     private User user;
