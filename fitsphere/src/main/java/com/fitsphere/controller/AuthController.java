@@ -1,6 +1,8 @@
 package com.fitsphere.controller;
 
 
+import com.fitsphere.dto.RegisterRequest;
+import com.fitsphere.dto.UserResponse;
 import com.fitsphere.entities.User;
 import com.fitsphere.service.UserService;
 import lombok.RequiredArgsConstructor;
@@ -17,8 +19,8 @@ public class AuthController {
     private final UserService userService;
 
     @PostMapping("/register")
-    public User createUser(@RequestBody User user){
-        return  userService.register(user);
+    public UserResponse createUser(@RequestBody RegisterRequest request){
+        return  userService.register(request);
     }
 
 }
