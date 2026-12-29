@@ -7,10 +7,9 @@ import com.fitsphere.repository.UserReository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
-import java.util.List;
+
 
 @Service
 @RequiredArgsConstructor
@@ -35,17 +34,13 @@ public class UserService {
 
 
     public UserResponse register(RegisterRequest request) {
-        LocalDateTime now = LocalDateTime.now(ZoneOffset.UTC);
-        User user = new User(
-                request.getId(),
-                request.getEmail(),
-                request.getPassword(),
-                request.getFirstName(),
-                request.getLastName(),
-                now,
-                now,
-                List.of(),
-                List.of());
+        User user = User.builder()
+                .firstName(request.getFirstName())
+                .lastName(request.getLastName())
+                .email(request.getEmail())
+                .password(request.getPassword())
+                .build();
+
         User savedUser = userReository.save(user);
       return  mapToResponse(savedUser);
     }
